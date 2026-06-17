@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <!-- Background -->
+    <rect width="512" height="512" rx="112" fill="#2a69b8"/>
+    <!-- Map Icon -->
+    <path d="M144.1 144.1L272 80l128 64V368l-128-64-128 64z" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M272 80v288" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Locator Pin -->
+    <path d="M256 320c-44.2 0-80-35.8-80-80 0-60 80-128 80-128s80 68 80 128c0 44.2-35.8 80-80 80z" fill="#ffffff"/>
+    <circle cx="256" cy="240" r="24" fill="#2a69b8"/>
+</svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hà Nội | Bản Đồ Quy Hoạch</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2a69b8">
+    <link rel="apple-touch-icon" href="icon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- UI Overlay (Glassmorphism) -->
+    <div class="sidebar" id="sidebar">
+        <div class="drag-handle"></div>
+        <div class="sidebar-header">
+            <h1>Quy Hoạch Hà Nội</h1>
+            <p>Hệ thống tra cứu thông tin quy hoạch</p>
+        </div>
+        
+        <div class="control-panel">
+            <h2>Lớp Bản Đồ</h2>
+            
+            <label class="layer-toggle">
+                <input type="checkbox" id="layer-qhpk" checked>
+                <span class="custom-checkbox"></span>
+                Quy hoạch Phân khu
+            </label>
+            
+            <label class="layer-toggle">
+                <input type="checkbox" id="layer-qhc" checked>
+                <span class="custom-checkbox"></span>
+                Quy hoạch Chung
+            </label>
+            
+            <label class="layer-toggle">
+                <input type="checkbox" id="layer-dtvt" checked>
+                <span class="custom-checkbox"></span>
+                Đô thị Vệ tinh
+            </label>
+
+            <label class="layer-toggle">
+                <input type="checkbox" id="layer-qhv" checked>
+                <span class="custom-checkbox"></span>
+                Quy hoạch Vùng (Cả vùng Thủ đô)
+            </label>
+
+            <label class="layer-toggle">
+                <input type="checkbox" id="layer-dautu">
+                <span class="custom-checkbox"></span>
+                Dự án Đầu tư
+            </label>
+        </div>
+
+        <div class="info-panel" id="info-panel">
+            <div class="info-placeholder" id="info-placeholder">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                </svg>
+                <p>Nhấp vào một khu vực trên bản đồ để xem thông tin chi tiết.</p>
+            </div>
+            <div class="info-content" id="info-content" style="display: none;">
+                <h3 id="info-name">Tên Khu Vực</h3>
+                <div class="info-item">
+                    <span class="label">Diện tích:</span>
+                    <span class="value" id="info-area">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Dân số:</span>
+                    <span class="value" id="info-pop">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Ghi chú:</span>
+                    <span class="value" id="info-note">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer" style="text-align: center; margin-top: 15px; font-weight: 600; color: var(--primary-color); font-size: 0.9rem; opacity: 0.8;">
+            Vững Đẹp Trai
+        </div>
+    </div>
+
+    <!-- Data Files -->
+    <script src="data/qhpk.js"></script>
+    <script src="data/qhc.js"></script>
+    <script src="data/dtvt.js"></script>
+    <script src="data/dautu.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- App Logic -->
+    <script src="app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered with scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.error('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
